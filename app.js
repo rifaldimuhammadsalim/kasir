@@ -1,6 +1,43 @@
 (function () {
   "use strict";
 
+  // Dark / Light Mode Toggle + Automatic Transparent Logo Swap
+  const SUN_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+  const MOON_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+  const themeToggleBtn = document.getElementById("themeToggle");
+  const themeIconEl = document.getElementById("themeIcon");
+  const themeLabelEl = document.getElementById("themeLabel");
+
+  function applyTheme(mode) {
+    const isLight = mode === "light";
+    if (isLight) {
+      document.documentElement.setAttribute("data-theme", "light");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    try {
+      localStorage.setItem("lmonde_theme", isLight ? "light" : "dark");
+    } catch (e) {}
+    if (themeIconEl) themeIconEl.innerHTML = isLight ? MOON_ICON : SUN_ICON;
+    if (themeLabelEl) themeLabelEl.textContent = isLight ? "Gelap" : "Terang";
+    document.querySelectorAll(".js-brand-logo").forEach(function (img) {
+      img.setAttribute("src", isLight ? "./assets/logo-lmonde.png" : "./assets/logo-lmonde-light.png");
+    });
+  }
+
+  const initialTheme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  applyTheme(initialTheme);
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", function () {
+      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      applyTheme(next);
+    });
+  }
+
   const cfg = window.LMONDE_CONFIG || {};
   const waNumber = String(cfg.WHATSAPP_NUMBER || "6285124358559").replace(/\D/g, "");
   const waMessage = encodeURIComponent(
