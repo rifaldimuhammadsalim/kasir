@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LemonEase POS — Aplikasi Kasir UMKM Sekali Bayar | Lmonde studio</title>
+  <meta
+    name="description"
+    content="Stop bayar langganan kasir tiap bulan. LemonEase POS oleh Lmonde studio: aplikasi kasir modern berbasis Google Sheets untuk Windows, macOS, Android & Tablet. Promo Rp 309.000 sekali bayar selamanya."
+  />
+  <meta property="og:title" content="LemonEase POS — Aplikasi Kasir UMKM Sekali Bayar Rp 309.000 | Lmonde studio" />
+  <meta
+    property="og:description"
+    content="Sekali bayar Rp 309.000 (dari Rp 499.000), tanpa biaya bulanan selamanya. Multi-device 25+ kasir, Offline-First, cetak struk 58/80mm, data 100% milik Anda di Google Sheets."
+  />
+  <meta property="og:image" content="./assets/showcase-multidevice.webp" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="./assets/logo-lmonde.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!--
+  =====================================================================
+  PENGATURAN CEPAT LINK PEMBAYARAN & WHATSAPP (EDIT 1 BARIS DI BAWAH)
+  =====================================================================
+  Tempel link Mayar / Lynk.id / Midtrans / Xendit / Shopee Anda di PAYMENT_LINK.
+  Semua tombol beli di halaman ini otomatis memakai link tersebut.
+  -->
+  <script>
+    window.LMONDE_CONFIG = {
+      PAYMENT_LINK: "", // <-- ISI LINK PEMBAYARAN ANDA DI SINI (contoh: "https://lynk.id/lmondestudio/lemonease-pos")
+      WHATSAPP_NUMBER: "6285124358559",
+      WHATSAPP_MESSAGE:
+        "Halo Lmonde studio! Saya tertarik ambil promo LemonEase POS Rp 309.000 (diskon dari Rp 499.000, sekali bayar tanpa biaya bulanan). Boleh info cara order & aktivasinya?"
+    };
+  </script>
+</head>
+<body>
+  <!-- TOP PROMO STRIP -->
+  <div class="promo-strip">
+    <div class="promo-strip-inner">
+      <span class="promo-dot" aria-hidden="true"></span>
+      <span>Promo Launching <strong>Diskon 38%</strong> — Sekali bayar <span class="accent tabular">Rp 309.000</span> (Normal Rp 499.000)</span>
+      <span class="promo-timer tabular" id="promoTimer">00:00:00</span>
+      <a href="#harga">Ambil Promo</a>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="Lmonde studio Home">
+        <img src="./assets/logo-lmonde-light.png" alt="Logo Lmonde studio" class="brand-logo" />
+        <span class="brand-wordmark">
+          <span class="brand-main">Lmonde</span>
+          <span class="brand-studio">studio</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#masalah">Kenapa Pindah</a>
+        <a href="#tampilan">Tampilan</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#bandingkan">Bandingkan</a>
+        <a href="#harga">Harga</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#" class="btn btn-sm btn-ghost hide-mobile js-wa-link" target="_blank" rel="noopener">
+          Chat WA
+        </a>
+        <a href="#harga" class="btn btn-sm btn-yellow tabular">
+          Beli Rp 309rb
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            LemonEase POS • Windows, macOS, Android &amp; Tablet
+          </div>
+
+          <h1>
+            Stop Bayar Langganan Kasir Tiap Bulan.
+            <span class="accent">Sekali Bayar, Data 100% Milik Anda.</span>
+          </h1>
+
+          <p class="hero-lead">
+            <strong>LemonEase POS</strong> dari <strong>Lmonde</strong> <span style="font-size:12px;color:var(--gray-400);letter-spacing:0.08em;">studio</span> — aplikasi kasir modern berbasis <strong>Google Sheets</strong> yang super ringan, tetap lancar walau internet mati, dan sinkron hingga <strong>25+ perangkat kasir</strong> secara real-time.
+          </p>
+
+          <div class="hero-price-box">
+            <div class="hero-price-row">
+              <span class="price-strike tabular">Rp 499.000</span>
+              <span class="price-promo tabular">Rp 309.000</span>
+              <span class="discount-chip">Hemat Rp 190rb</span>
+            </div>
+            <div class="hero-price-note">
+              Sekali bayar aktif selamanya • Bebas biaya bulanan • Dapat Windows, Mac &amp; Android APK
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <a href="#harga" class="btn btn-lg btn-yellow js-payment-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              Beli Sekarang — Rp 309.000
+            </a>
+            <a href="#" class="btn btn-lg btn-ghost js-wa-link" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Konsultasi via WA
+            </a>
+          </div>
+
+          <div class="trust-row">
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+              Tanpa Biaya Bulanan
+            </span>
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+              Offline-First Anti Macet
+            </span>
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+              Struk Thermal 58/80mm
+            </span>
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+              Dibantu Setup Sampai Jalan
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <img
+            src="./assets/hero-owner.png"
+            alt="Owner UMKM menggunakan LemonEase POS di laptop"
+            class="cutout-img hero-cutout"
+          />
+
+          <div class="hero-chip hero-chip-top">
+            <span class="chip-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            </span>
+            <div>
+              <div class="chip-title">Google Sheets Pribadi</div>
+              <div class="chip-sub">Data 100% di akun Anda</div>
+            </div>
+          </div>
+
+          <div class="hero-chip hero-chip-bottom">
+            <span class="chip-icon chip-icon-wide tabular">Rp 0</span>
+            <div>
+              <div class="chip-title">Biaya Bulanan</div>
+              <div class="chip-sub">Cukup Rp 309rb sekali bayar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METRICS STRIP -->
+    <section class="metrics-strip">
+      <div class="container metrics-grid">
+        <div class="metric-item">
+          <div class="metric-val tabular">Rp 0/bln</div>
+          <div class="metric-lbl">Bebas Langganan &amp; Server</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val tabular">25+ Device</div>
+          <div class="metric-lbl">Sinkron Real-Time Laptop &amp; HP</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val tabular">1.000+ SKU</div>
+          <div class="metric-lbl">Tetap Ringan + Foto WebP</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">4 Platform</div>
+          <div class="metric-lbl">Windows • macOS • Android • Web</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAIN VS SOLUTION -->
+    <section class="section" id="masalah">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Masalah Owner UMKM</div>
+          <h2>Jangan Habiskan Profit Usaha Hanya Untuk <span class="accent">Sewa Aplikasi &amp; Stok Bocor</span></h2>
+          <p>Empat alasan nyata kenapa pemilik usaha memilih beralih ke LemonEase POS dari Lmonde studio.</p>
+        </div>
+
+        <div class="pain-grid">
+          <article class="pain-card">
+            <span class="pain-num">01 / Biaya Bocor Tiap Bulan</span>
+            <h3>Capek bayar langganan kasir Rp 150rb–350rb setiap bulan?</h3>
+            <p>Dalam setahun uang keluar Rp 2 juta sampai Rp 4 juta hanya untuk sewa software — telat bayar sedikit, akses transaksi langsung terkunci.</p>
+            <div class="solution-strip">
+              <strong>Solusi LemonEase POS:</strong> Cukup <strong>Rp 309.000 sekali bayar</strong>, pakai selamanya tanpa potongan transaksi dan tanpa iuran bulanan.
+            </div>
+          </article>
+
+          <article class="pain-card">
+            <span class="pain-num">02 / Anti Kecurangan Kasir</span>
+            <h3>Khawatir stok gak cocok, harga diubah, atau void diam-diam?</h3>
+            <p>Tanpa pembatasan akses, kasir bisa salah input, menghapus struk sepihak, atau mencampur omzet antar loket sehingga sulit diaudit.</p>
+            <div class="solution-strip">
+              <strong>Solusi LemonEase POS:</strong> Edit Produk, Pengaturan &amp; Void <strong>terkunci Sandi Owner</strong>. Penjualan per loket terpisah rapi dan stok otomatis kembali saat Void.
+            </div>
+          </article>
+
+          <article class="pain-card">
+            <span class="pain-num">03 / Internet Mati di Jam Ramai</span>
+            <h3>Pas antrian padat, WiFi toko mati lalu kasir mendadak macet?</h3>
+            <p>Banyak aplikasi kasir cloud langsung berhenti bekerja begitu sinyal hilang, membuat antrian menumpuk dan pembeli batal transaksi.</p>
+            <div class="solution-strip">
+              <strong>Solusi LemonEase POS:</strong> Arsitektur <strong>Offline-First (IndexedDB)</strong>. Tetap checkout &amp; cetak struk tanpa internet, lalu auto-sync begitu online.
+            </div>
+          </article>
+
+          <article class="pain-card">
+            <span class="pain-num">04 / Data Tersandera Vendor</span>
+            <h3>Takut seluruh riwayat penjualan hilang kalau berhenti langganan?</h3>
+            <p>Pada sistem sewa, database disimpan di server penyedia. Jika berhenti bayar, seluruh data produk, stok, dan omzet ikut terkunci.</p>
+            <div class="solution-strip">
+              <strong>Solusi LemonEase POS:</strong> Seluruh data langsung tersimpan di <strong>Google Sheets akun Google Anda sendiri</strong>. Bebas dibuka di Excel atau HP kapan saja.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MULTI-DEVICE SHOWCASE -->
+    <section class="section section-alt" id="tampilan">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Satu Sistem • Semua Perangkat</div>
+          <h2>Desain Bersih &amp; Luas — <span class="accent">Kasir Baru Langsung Paham</span> dalam 5 Menit</h2>
+          <p>Pilih perangkat di bawah untuk melihat tampilan asli LemonEase POS di PC, Tablet, dan HP Android.</p>
+        </div>
+
+        <div class="device-tabs" role="tablist" aria-label="Pilih tampilan perangkat">
+          <button type="button" class="device-tab active" data-tab="desktop">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            PC &amp; MacBook
+          </button>
+          <button type="button" class="device-tab" data-tab="tablet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            Tablet Kasir
+          </button>
+          <button type="button" class="device-tab" data-tab="mobile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            HP Android
+          </button>
+          <button type="button" class="device-tab" data-tab="multi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Multi-Device Live
+          </button>
+        </div>
+
+        <div class="device-stage">
+          <div class="device-visual" id="deviceVisual">
+            <img
+              id="deviceImg"
+              src="./assets/device-desktop.png"
+              alt="Tampilan Desktop Windows dan macOS LemonEase POS"
+            />
+          </div>
+
+          <div class="device-copy">
+            <h3 id="deviceTitle">Versi PC &amp; MacBook — Cepat dengan Keyboard &amp; Barcode Scanner</h3>
+            <p id="deviceDesc">
+              Layar lega dengan keranjang aktif selalu tampil di sisi kanan. Mendukung shortcut kasir profesional dan otomatis membuat icon aplikasi di Desktop Windows &amp; Mac.
+            </p>
+            <ul class="clean-list" id="deviceBullets">
+              <li>
+                <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>Shortcut instan: <strong>F2</strong> Cari Produk, <strong>F4</strong> Scan QR, <strong>F8</strong> Parkir Bill, <strong>F9</strong> Bayar.</span>
+              </li>
+              <li>
+                <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>Kompatibel langsung dengan <strong>Scanner Barcode USB / Bluetooth</strong> dan printer thermal 58/80mm.</span>
+              </li>
+              <li>
+                <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>Sudah termasuk installer ringan untuk <strong>Windows (.exe)</strong> dan <strong>macOS (.app)</strong>.</span>
+              </li>
+            </ul>
+
+            <a href="#harga" class="btn btn-yellow">Dapatkan Semua Versi — Rp 309.000</a>
+
+            <div class="mini-scenes">
+              <div class="mini-scene">
+                <img src="./assets/device-tablet-cafe.webp" alt="Tablet Kasir LemonEase POS di meja kafe" loading="lazy" />
+              </div>
+              <div class="mini-scene">
+                <img src="./assets/device-mobile-cafe.webp" alt="HP Kasir LemonEase POS di kedai minuman" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPOTLIGHT 1: OWNER MONITOR -->
+    <section class="section">
+      <div class="container">
+        <div class="split-grid">
+          <div class="cutout-stage">
+            <img
+              src="./assets/feature-owner-monitor.png"
+              alt="Owner memantau omzet dan laporan penjualan real-time dari HP"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="split-copy">
+            <div class="eyebrow">Owner Live Monitor</div>
+            <h2>Pantau Omzet, Laba Kotor &amp; Tarik Uang Harian <span class="accent">Langsung dari HP</span></h2>
+            <p class="lead">
+              Tidak perlu lagi begadang merekap nota kertas. Buka tab Laporan Owner kapan saja — grafik penjualan, margin keuntungan, hingga status kasir langsung terlihat real-time.
+            </p>
+
+            <div class="spec-stack">
+              <div class="spec-card">
+                <span class="spec-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </span>
+                <div>
+                  <h4>Statistik Penghasilan Per Tanggal &amp; Estimasi Laba</h4>
+                  <p>Pantau grafik omzet harian, jumlah transaksi, perbandingan Tunai vs Non-Tunai (QRIS/Transfer), dan estimasi laba kotor otomatis dari HPP.</p>
+                </div>
+              </div>
+
+              <div class="spec-card">
+                <span class="spec-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+                </span>
+                <div>
+                  <h4>Catat Pengambilan Uang Owner Secara Transparan</h4>
+                  <p>Omzet hari ini Rp 2 juta lalu diambil Rp 1 juta untuk belanja bahan? Tinggal ketik nominalnya — sisa kas hari itu langsung berkurang otomatis.</p>
+                </div>
+              </div>
+
+              <div class="spec-card">
+                <span class="spec-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <div>
+                  <h4>Omzet Terpisah Rapi Per-Kasir &amp; Per-Loket</h4>
+                  <p>Ketahui performa masing-masing kasir (Loket 1, Loket 2, hingga Loket 20+) tanpa pernah tertumpuk, lengkap dengan indikator perangkat online.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPOTLIGHT 2: CUSTOMER REVIEW MODE & CHECKOUT -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="split-grid reverse">
+          <div class="split-copy">
+            <div class="eyebrow">Checkout &amp; Mode Review Konsumen</div>
+            <h2>Antrian Lebih Cepat dengan <span class="accent">Self-Order &amp; Pembayaran Lengkap</span></h2>
+            <p class="lead">
+              Berikan pengalaman belanja modern kepada pelanggan tanpa harus membeli perangkat Kiosk puluhan juta.
+            </p>
+
+            <div class="spec-stack">
+              <div class="spec-card">
+                <span class="spec-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                </span>
+                <div>
+                  <h4>Mode Review Konsumen + Pilih Loket Sepi</h4>
+                  <p>Konsumen melihat daftar harga &amp; foto produk, memilih loket dengan antrian paling sedikit, mendapat nomor antrian otomatis, lalu di-ACC kasir. Menu lain terkunci PIN Owner.</p>
+                </div>
+              </div>
+
+              <div class="spec-card">
+                <span class="spec-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                </span>
+                <div>
+                  <h4>Split Bill &amp; Bayar Campuran (Tunai + QRIS + Transfer)</h4>
+                  <p>Terima pembayaran gabungan dalam satu struk. Owner bebas memasukkan Nomor Rekening Bank dan gambar QRIS toko sendiri.</p>
+                </div>
+              </div>
+
+              <div class="spec-card">
+                <span class="spec-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                </span>
+                <div>
+                  <h4>Harga Grosir Bertingkat &amp; Diskon Otomatis</h4>
+                  <p>Atur harga spesial untuk pembelian minimal 5+ atau 10+ pcs. Saat kasir menambah jumlah item, harga grosir langsung aktif tanpa hitung manual.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cutout-stage">
+            <img
+              src="./assets/feature-payment-done.png"
+              alt="Transaksi cepat dan struk pembayaran berhasil LemonEase POS"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9-FEATURE BENTO GRID -->
+    <section class="section" id="fitur">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Semua Fitur Terbuka Penuh</div>
+          <h2>Fitur Kasir <span class="accent">Kelas Enterprise</span> Tanpa Biaya Tambahan</h2>
+          <p>Bayar sekali, seluruh fitur profesional langsung aktif tanpa dikunci paket Pro.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <h3>Kompresi Foto WebP Otomatis</h3>
+            <p>Foto langsung dari kamera HP otomatis dikompres jadi format persegi super ringan (~10 KB) tanpa pecah — 1.000+ produk tetap ngebut.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            </div>
+            <h3>Cetak Struk Thermal 58mm &amp; 80mm</h3>
+            <p>Layout nota rapi lengkap dengan identitas toko, rincian diskon, harga grosir, metode pembayaran, dan kembalian otomatis.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+            </div>
+            <h3>Scan Barcode &amp; Cetak Label QR</h3>
+            <p>Auto-generate SKU &amp; QR produk, scan lewat kamera HP maupun scanner USB/Bluetooth, serta cetak stiker barcode 33×15mm &amp; 50×30mm.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>Open Bill / Parkir Tagihan Meja</h3>
+            <p>Tahan banyak pesanan meja sekaligus dalam tab terpisah, lalu panggil ulang dalam satu klik saat pelanggan siap membayar.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Shift Kasir &amp; Anti-Fraud</h3>
+            <p>Catat kas awal, kas masuk/keluar, selisih laci otomatis, serta Void transaksi wajib PIN Owner lengkap dengan Audit Log.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <h3>Stock Opname &amp; Alert Stok</h3>
+            <p>Cocokkan stok fisik dengan sistem lewat scan cepat. Produk yang stoknya mulai menipis langsung mendapat peringatan otomatis.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+            </div>
+            <h3>Shortcut Cepat + Icon Desktop</h3>
+            <p>Navigasi super cepat dengan F2, F4, F8, F9. Di Mac &amp; Windows otomatis membuat icon aplikasi di Desktop — tinggal klik langsung buka.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Kunci Owner + Reset Sandi OTP</h3>
+            <p>Menu Produk &amp; Pengaturan Server terkunci Sandi Owner. Lupa sandi? Reset cepat via OTP Gmail otomatis atau Kode Pemulihan Darurat.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <h3>Export Excel (.csv) &amp; Reset Bersih</h3>
+            <p>Unduh backup transaksi, produk, shift, penarikan uang &amp; audit log kapan saja, plus opsi hapus akun yang membersihkan seluruh sheet.</p>
+          </article>
+        </div>
+
+        <!-- UMKM NICHES WITH TRANSPARENT CUTOUT -->
+        <div class="niche-panel">
+          <div class="niche-copy">
+            <div class="eyebrow">Fleksibel Untuk Segala Usaha</div>
+            <h3>Mulai dari Kosongan — Sesuaikan dengan Jenis Usaha Anda</h3>
+            <p>Bebas buat kategori, satuan (porsi, cup, pcs, dus, kg), hingga aturan harga grosir sendiri tanpa batasan template.</p>
+            <div class="niche-tags">
+              <span class="niche-tag">Kedai Kopi &amp; Boba</span>
+              <span class="niche-tag">Restoran &amp; Warung Makan</span>
+              <span class="niche-tag">Toko Kelontong &amp; Sembako</span>
+              <span class="niche-tag">Grosir &amp; Agen</span>
+              <span class="niche-tag">Bakery &amp; Kue</span>
+              <span class="niche-tag">Butik &amp; Fashion</span>
+              <span class="niche-tag">Frozen Food</span>
+              <span class="niche-tag">Barbershop &amp; Jasa</span>
+            </div>
+          </div>
+
+          <div class="niche-cutout">
+            <img
+              src="./assets/cashier-mobile-thumbs.png"
+              alt="Kasir UMKM siap bertransaksi dengan LemonEase POS"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAVINGS CALCULATOR & COMPARISON -->
+    <section class="section section-alt" id="bandingkan">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Hitung Sendiri Penghematannya</div>
+          <h2>Aplikasi Kasir Langganan vs <span class="accent">Sekali Bayar</span></h2>
+          <p>Geser kalkulator di bawah untuk melihat berapa juta rupiah modal usaha yang bisa Anda selamatkan.</p>
+        </div>
+
+        <div class="calc-panel">
+          <div class="calc-controls">
+            <div>
+              <div class="slider-top">
+                <span>Biaya langganan kasir biasa / bulan</span>
+                <strong class="tabular" id="calcMonthlyOut">Rp 200.000 / bulan</strong>
+              </div>
+              <input type="range" id="calcMonthly" min="100000" max="500000" step="25000" value="200000" aria-label="Biaya langganan per bulan" />
+            </div>
+
+            <div>
+              <div class="slider-top">
+                <span>Durasi pemakaian toko Anda</span>
+                <strong class="tabular" id="calcMonthsOut">12 Bulan (1 Tahun)</strong>
+              </div>
+              <input type="range" id="calcMonths" min="6" max="36" step="6" value="12" aria-label="Durasi pemakaian dalam bulan" />
+            </div>
+
+            <div class="calc-summary-line">
+              Total biaya sewa biasa: <strong class="tabular" id="calcTotalOld">Rp 2.400.000</strong>
+              &nbsp;•&nbsp;
+              LemonEase POS: <strong class="accent tabular">Rp 309.000 (Sekali Bayar)</strong>
+            </div>
+          </div>
+
+          <div class="calc-output">
+            <div class="calc-output-lbl">Estimasi Penghematan Anda</div>
+            <div class="calc-output-val tabular" id="calcSavings">Rp 2.091.000</div>
+            <div class="calc-output-sub">Langsung balik modal mulai bulan ke-2 pemakaian</div>
+          </div>
+        </div>
+
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Aspek Perbandingan</th>
+                <th>Kasir Langganan Umum</th>
+                <th class="col-hl">LemonEase POS — Lmonde <span style="font-size:10.5px;font-weight:600;text-transform:lowercase;opacity:0.85;">studio</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Biaya Pemakaian</td>
+                <td>Rp 150rb – 350rb tiap bulan selamanya</td>
+                <td class="col-hl"><span class="hl-check">✓</span>Rp 309.000 sekali bayar (Promo dari Rp 499rb)</td>
+              </tr>
+              <tr>
+                <td>Kepemilikan Database</td>
+                <td>Di server vendor (terkunci jika berhenti)</td>
+                <td class="col-hl"><span class="hl-check">✓</span>100% di Google Sheets milik Anda sendiri</td>
+              </tr>
+              <tr>
+                <td>Jumlah Perangkat Kasir</td>
+                <td>Tambah perangkat/outlet dikenakan biaya ekstra</td>
+                <td class="col-hl"><span class="hl-check">✓</span>Hingga 25+ Perangkat (Laptop, Tablet, HP) Gratis</td>
+              </tr>
+              <tr>
+                <td>Saat Internet / WiFi Mati</td>
+                <td>Sering gagal login atau transaksi tertahan</td>
+                <td class="col-hl"><span class="hl-check">✓</span>Tetap jalan Offline &amp; Auto-Sync saat online</td>
+              </tr>
+              <tr>
+                <td>Mode Review Konsumen</td>
+                <td>Add-on Kiosk terpisah jutaan rupiah</td>
+                <td class="col-hl"><span class="hl-check">✓</span>Sudah termasuk lengkap dengan nomor antrian loket</td>
+              </tr>
+              <tr>
+                <td>Harga Grosir &amp; Owner Monitor</td>
+                <td>Sering dibatasi khusus paket Pro mahal</td>
+                <td class="col-hl"><span class="hl-check">✓</span>Semua fitur Pro langsung terbuka tanpa batas</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING OFFER -->
+    <section class="pricing-section" id="harga">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Penawaran Launching Terbatas</div>
+          <h2>Satu Investasi Kecil, <span class="accent">Bebas Tagihan Bulanan Selamanya</span></h2>
+          <p>Amankan harga promo Rp 309.000 hari ini sebelum kembali ke harga normal Rp 499.000.</p>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-badge">Diskon 38% • Hemat Rp 190.000</div>
+
+          <div class="pricing-head">
+            <div class="pricing-head-left">
+              <div class="brand">
+                <img src="./assets/logo-lmonde-light.png" alt="Logo Lmonde" class="brand-logo" style="width:28px;height:28px;" />
+                <span class="brand-wordmark">
+                  <span class="brand-main" style="font-size:17px;">Lmonde</span>
+                  <span class="brand-studio">studio</span>
+                </span>
+              </div>
+              <h3 class="pricing-title">Paket Full Akses — LemonEase POS</h3>
+              <p class="pricing-sub">Hak pakai penuh tanpa watermark, tanpa batas transaksi, tanpa iuran bulanan.</p>
+            </div>
+
+            <div class="pricing-head-right">
+              <div class="pricing-old tabular">Rp 499.000</div>
+              <div class="pricing-now tabular">Rp 309.000</div>
+              <div class="pricing-term">Sekali Bayar • Aktif Selamanya</div>
+            </div>
+          </div>
+
+          <ul class="pricing-grid">
+            <li>
+              <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span><strong>4 Platform Lengkap:</strong> Windows (.exe), macOS (.app), Android (.apk), &amp; Web PWA</span>
+            </li>
+            <li>
+              <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span><strong>Script Google Sheets:</strong> Siap copas 3 menit lengkap dengan rumus KPI otomatis</span>
+            </li>
+            <li>
+              <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span><strong>Multi-Device 25+ Loket:</strong> Sinkron real-time dengan kode keamanan <strong>LMN-</strong></span>
+            </li>
+            <li>
+              <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span><strong>Mode Review Konsumen:</strong> Self-order pelanggan, pilih loket sepi &amp; ACC kasir</span>
+            </li>
+            <li>
+              <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span><strong>Owner Live Monitor:</strong> Grafik omzet harian, laba kotor &amp; catat penarikan uang</span>
+            </li>
+            <li>
+              <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span><strong>Struk 58/80mm &amp; Barcode:</strong> Cetak nota thermal, label stiker &amp; harga grosir</span>
+            </li>
+            <li>
+              <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span><strong>Panduan Setup Lengkap:</strong> Bahasa Indonesia jelas &amp; ramah untuk pemula</span>
+            </li>
+            <li>
+              <span class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span><strong>Bantuan Setup via WA:</strong> Dipandu langsung sampai toko Anda siap transaksi</span>
+            </li>
+          </ul>
+
+          <div class="pricing-actions">
+            <a href="#harga" class="btn btn-lg btn-yellow js-payment-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              Beli via Link Pembayaran
+            </a>
+            <a href="#" class="btn btn-lg btn-ghost js-wa-link" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Order via WA (0851-2435-8559)
+            </a>
+          </div>
+
+          <div class="pricing-foot">
+            <span>Transaksi Aman</span>
+            <span>•</span>
+            <span>File &amp; Panduan Dikirim Cepat</span>
+            <span>•</span>
+            <span>Support WhatsApp: <strong>0851-2435-8559</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 STEPS -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">3 Langkah Mudah</div>
+          <h2>Gak Perlu Jago IT — <span class="accent">3 Menit Langsung Jualan</span></h2>
+          <p>Semua disiapkan tinggal pakai, dan tim kami siap membantu lewat WhatsApp kapan saja.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-idx">01</div>
+            <h3>Ambil Promo Rp 309.000</h3>
+            <p>Klik Link Pembayaran atau langsung chat WA <strong>0851-2435-8559</strong>. Installer 4 platform + script + panduan langsung kami kirimkan.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-idx">02</div>
+            <h3>Pasang di Google Sheets</h3>
+            <p>Tempel script ke Google Sheets pribadi Anda lalu klik Deploy. Gratis selamanya tanpa perlu sewa server atau VPS.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-idx">03</div>
+            <h3>Tambah Menu &amp; Transaksi</h3>
+            <p>Foto produk otomatis dikompres super ringan, hubungkan kasir 1× scan QR, cetak struk thermal &amp; pantau omzet dari HP.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">FAQ</div>
+          <h2>Pertanyaan yang <span class="accent">Sering Ditanyakan</span></h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-q">
+              <span>Apakah benar hanya bayar Rp 309.000 sekali saja tanpa biaya bulanan lagi?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-a">
+              <strong>Benar 100%.</strong> Tidak ada biaya bulanan, tidak ada biaya tahunan, dan tidak ada potongan per transaksi. Karena database memakai Google Sheets pribadi Anda sendiri, biaya server benar-benar nol selamanya.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Apakah saya langsung dapat versi Windows, macOS, dan Android APK sekaligus?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-a">
+              Ya. Dengan sekali bayar Rp 309.000, Anda langsung mendapatkan seluruh versi — Windows <code>.exe</code>, macOS <code>.app</code>, Android <code>.apk</code>, serta versi Web PWA yang semuanya tersinkron ke Google Sheets yang sama.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Bagaimana kalau saya pemula dan bingung pasang Google Apps Script-nya?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-a">
+              Tenang, Anda mendapatkan panduan langkah demi langkah berbahasa Indonesia yang mudah diikuti, plus <strong>gratis bantuan instalasi via WhatsApp (0851-2435-8559)</strong> sampai aplikasi benar-benar jalan di perangkat toko Anda.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Apakah kasir tetap bisa dipakai kalau WiFi / internet toko tiba-tiba mati?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-a">
+              Tetap berjalan normal. LemonEase POS menggunakan arsitektur <strong>Offline-First</strong> — transaksi tersimpan aman di memori perangkat, struk tetap bisa dicetak, lalu otomatis terkirim ke Google Sheets tanpa dobel saat internet kembali menyala.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Apakah aman jika dipakai karyawan kasir? Takut mereka ubah produk atau intip server.</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-a">
+              Sangat aman. Menu <strong>Produk</strong>, <strong>Laporan Owner</strong>, <strong>Void Transaksi</strong>, dan <strong>Pengaturan Server</strong> semuanya terkunci <strong>Sandi Owner</strong>. Kasir hanya mengakses loketnya sendiri dengan akun dan sandi kasir masing-masing.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Apakah mendukung printer struk Bluetooth / USB dan barcode scanner?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-a">
+              Ya, mendukung cetak struk thermal <strong>58mm &amp; 80mm</strong>, cetak label barcode <strong>33×15mm &amp; 50×30mm</strong>, scan kamera HP/laptop, serta barcode scanner 2D USB/Bluetooth.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CLOSING CTA -->
+    <section class="section" style="padding-top: 10px;">
+      <div class="container">
+        <div class="closing-card">
+          <div class="closing-copy">
+            <div class="eyebrow">Diskon 38% Terbatas</div>
+            <h2>Siap Bikin Kasir Lebih Rapi &amp; <span class="accent">Hemat Jutaan Rupiah</span>?</h2>
+            <p>
+              Berhenti bayar sewa aplikasi tiap bulan. Amankan promo <strong>Rp 309.000</strong> (normal Rp 499.000) dari Lmonde studio hari ini.
+            </p>
+            <div class="cta-row" style="margin-bottom:0;">
+              <a href="#harga" class="btn btn-lg btn-yellow js-payment-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                Ambil Promo Rp 309.000
+              </a>
+              <a href="#" class="btn btn-lg btn-ghost js-wa-link" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                Chat WA: 0851-2435-8559
+              </a>
+            </div>
+          </div>
+
+          <div class="closing-visual">
+            <img
+              src="./assets/closing-cashier-laptop.png"
+              alt="Kasir UMKM siap menggunakan LemonEase POS"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div style="max-width:360px;">
+          <a href="#" class="brand" style="margin-bottom:12px;">
+            <img src="./assets/logo-lmonde-light.png" alt="Logo Lmonde studio" class="brand-logo" />
+            <span class="brand-wordmark">
+              <span class="brand-main">Lmonde</span>
+              <span class="brand-studio">studio</span>
+            </span>
+          </a>
+          <p style="margin:0;font-size:13.5px;color:var(--gray-500);">
+            Pengembang LemonEase POS — aplikasi kasir UMKM modern berbasis Google Sheets yang ringan, aman, multi-perangkat, dan tanpa biaya bulanan.
+          </p>
+        </div>
+
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px;letter-spacing:0.04em;text-transform:uppercase;">Order &amp; Bantuan</div>
+          <div class="footer-links">
+            <a href="#" class="js-wa-link" target="_blank" rel="noopener" style="color:var(--yellow);font-weight:700;">WhatsApp: 0851-2435-8559</a>
+            <a href="#harga">Promo Full Akses Rp 309.000</a>
+            <a href="#fitur">Daftar Fitur Lengkap</a>
+            <a href="#faq">Pertanyaan Umum (FAQ)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 <strong style="color:var(--ink);">Lmonde</strong> <span style="font-size:11px;color:var(--gray-400);letter-spacing:0.08em;">studio</span> — LemonEase POS.</span>
+        <span>Promo Rp 309.000 (Normal Rp 499.000) • Sekali Bayar Selamanya</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP FAB (DESKTOP) -->
+  <a href="#" class="wa-fab js-wa-link" target="_blank" rel="noopener" aria-label="Chat WhatsApp Lmonde studio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>WA • 0851-2435-8559</span>
+  </a>
+
+  <!-- STICKY BOTTOM BAR (MOBILE) -->
+  <div class="mobile-bar">
+    <div>
+      <div style="font-size:11px;color:var(--gray-500);text-decoration:line-through;" class="tabular">Rp 499.000</div>
+      <div style="font-size:18px;font-weight:800;color:var(--yellow);line-height:1.1;" class="tabular">Rp 309.000</div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <a href="#" class="btn btn-sm btn-ghost js-wa-link" target="_blank" rel="noopener">WA</a>
+      <a href="#harga" class="btn btn-sm btn-yellow js-payment-link">Beli Sekarang</a>
+    </div>
+  </div>
+
+  <!-- MODAL FALLBACK JIKA PAYMENT_LINK BELUM DIISI -->
+  <div class="modal-backdrop" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:center;margin-bottom:14px;">
+        <img src="./assets/logo-lmonde-light.png" alt="Lmonde studio" style="width:46px;height:46px;object-fit:contain;" />
+      </div>
+      <h3 id="modalTitle">Lanjutkan Promo Rp 309.000</h3>
+      <p>
+        Selesaikan pesanan &amp; dapatkan link pembayaran resmi langsung melalui WhatsApp <strong style="color:var(--ink);">Lmonde</strong> <span style="font-size:11px;color:var(--gray-400);">studio</span> (<strong style="color:var(--yellow);">0851-2435-8559</strong>).
+      </p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <a href="#" class="btn btn-lg btn-yellow js-wa-link" target="_blank" rel="noopener">
+          Lanjut Order via WhatsApp
+        </a>
+        <button type="button" class="btn btn-ghost" id="closeModalBtn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
