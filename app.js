@@ -11,16 +11,18 @@
   const themeIconEl = document.getElementById("themeIcon");
   const themeLabelEl = document.getElementById("themeLabel");
 
-  function applyTheme(mode) {
+  function applyTheme(mode, persist) {
     const isLight = mode === "light";
     if (isLight) {
       document.documentElement.setAttribute("data-theme", "light");
     } else {
       document.documentElement.removeAttribute("data-theme");
     }
-    try {
-      localStorage.setItem("lmonde_theme", isLight ? "light" : "dark");
-    } catch (e) {}
+    if (persist) {
+      try {
+        localStorage.setItem("lmonde_theme_pref", isLight ? "light" : "dark");
+      } catch (e) {}
+    }
     if (themeIconEl) themeIconEl.innerHTML = isLight ? MOON_ICON : SUN_ICON;
     if (themeLabelEl) themeLabelEl.textContent = isLight ? "Gelap" : "Terang";
     document.querySelectorAll(".js-brand-logo").forEach(function (img) {
@@ -29,12 +31,12 @@
   }
 
   const initialTheme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-  applyTheme(initialTheme);
+  applyTheme(initialTheme, false);
 
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener("click", function () {
       const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-      applyTheme(next);
+      applyTheme(next, true);
     });
   }
 

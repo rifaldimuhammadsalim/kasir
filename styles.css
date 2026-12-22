@@ -597,8 +597,8 @@ html[data-theme="light"] .btn-ghost:hover {
 }
 
 .hero-chip-bottom {
-  bottom: 104px;
-  right: 0;
+  bottom: 120px;
+  right: 8px;
   border-color: var(--yellow-line);
 }
 
