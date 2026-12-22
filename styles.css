@@ -972,6 +972,28 @@ html[data-theme="light"] .btn-ghost:hover {
   -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
 }
 
+.hardware-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 380px;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.16), transparent 66%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0.005) 100%);
+  border: 1px solid var(--line);
+  padding: 28px 20px;
+}
+
+.hardware-stage img {
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  object-fit: contain;
+  filter: var(--device-shadow);
+}
+
 .split-copy h2 {
   margin: 0 0 14px;
   font-size: clamp(25px, 3vw, 35px);
@@ -1783,9 +1805,10 @@ html[data-theme="light"] .chip-icon:not(.chip-icon-wide) {
   color: #facc15;
 }
 
-html[data-theme="light"] .cutout-stage {
+html[data-theme="light"] .cutout-stage,
+html[data-theme="light"] .hardware-stage {
   background:
-    radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.26), transparent 64%),
+    radial-gradient(circle at 50% 48%, rgba(250, 204, 21, 0.26), transparent 64%),
     linear-gradient(180deg, #ffffff 0%, #f1f2f5 100%);
 }
 
